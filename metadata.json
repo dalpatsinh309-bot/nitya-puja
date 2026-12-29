@@ -1,0 +1,6 @@
+{
+  "name": "नित्य पूजा एवं वाहन रक्षा",
+  "description": "100% ऑफ़लाइन-प्रथम (Offline-First) नित्य पूजा विधि, पंचांग, वाहन रक्षा, जप माला एवं बाल संस्कार ऐप।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

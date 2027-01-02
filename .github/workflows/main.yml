@@ -15,21 +15,17 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - name: Create dummy google-services.json if missing
+      - name: Create google-services.json
         run: |
-          if [ ! -f app/google-services.json ]; then
-            PKG=$(grep -o 'applicationId "[^"]*"' app/build.gradle* | head -1 | cut -d'"' -f2)
-            PKG=${PKG:-com.example.nityapuja}
-            cat <<EOF > app/google-services.json
+          cat <<EOF > app/google-services.json
           {
             "project_info": {"project_number": "123456789000", "project_id": "nitya-puja-app"},
             "client": [{
-              "client_info": {"mobilesdk_app_id": "1:123456789000:android:0000000000000000", "android_client_info": {"package_name": "$PKG"}},
+              "client_info": {"mobilesdk_app_id": "1:123456789000:android:0000000000000000", "android_client_info": {"package_name": "com.aistudio.nityapuja.krmvtz"}},
               "api_key": [{"current_key": "AIzaSyDummyKeyForBuildOnly123456789"}]
             }]
           }
           EOF
-          fi
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
       - name: Generate Debug Keystore
@@ -43,3 +39,4 @@ jobs:
         with:
           name: Nitya-Puja-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+          
